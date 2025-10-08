@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenges</title>
+    <link rel="stylesheet" href="styles1.css">
+    <!-- Optional: Font Awesome for Eye Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        main {
+            width: 90%;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 60px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 80%;
+        }
+
+        .close {
+            position: absolute;
+            top: 30px;
+            right: 35px;
+            color: #ffffff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #ff0000;
+        }
+
+        .eye-icon {
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: 10px;
+            color: #333;
+            display: none;
+            /* Hidden initially */
+        }
+
+        .eye-icon:hover {
+            color: #007BFF;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+        Challenges
+        <!-- 👉🏽
+        <a href="https://colab.research.google.com/drive/1YXVfbE_b2HNCKZNZWgDV0zjkm2emj8vP?usp=sharing" target="_blank"
+            class="button">Open Template</a> -->
+    </p>
+
+    <main>
+        <section id="activity1">
+            <h2>Challenge Activity: Add a Health Quiz Page to the Health Checker App
+
+            </h2>
+            <p style="font-size: 1.4rem; line-height: 2.5rem;">
+               In this activity, add a fun, interactive Health Quiz to your app! It’s a simple 3-question multiple-choice quiz that tests the user’s basic health knowledge.
+           
+            </p>
+
+                    <button class="show-answer-btn" id="show-answer-btn1">Output</button>
+                    <i class="fas fa-eye eye-icon" id="eyeIcon" title="View Image"></i>
+                    <img src="./images/Image_48.gif" class="answer-img" id="answer-img1" alt="Student selection example"
+                        style="width: 70%; display: none;">
+               
+
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 1: Update the Sidebar Menu
+                </b>
+            <ul>
+                <li>Go to the line where st.sidebar.radio() is used.</li>
+                <li>Add a new option, "Health Quiz" to the list of pages.</li>
+
+            </ul>
+            <div style="justify-content: center; display: flex; "> <img width="65%" src="./images/Image_49.png" alt="">
+            </div>
+            </p>
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 2: Add a New If Block for "Health Quiz"
+                </b>
+            <ul>
+                <li>
+                    Below the existing if blocks, add a new one:
+<br><b>if page == "Health Quiz":</b>
+
+                </li>
+            </ul>
+
+            <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_50.png" alt="">
+            </div>
+
+            </p>
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 3: Display the Quiz Title and Instructions
+                </b>
+            <ul>
+               <li>Insideif <b>page == "Health Quiz":</b> block, use <b>st.title()</b> to add a title: "Health Quiz"</li>
+               <li>Use <b>st.markdown()</b> to display a short instruction: "Answer these 3 quick questions to test your health knowledge!"</li>
+                
+            </ul>
+            <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_51.png" alt="">
+            </div>
+            </p>
+
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 4: Create a Score Variable
+                </b>
+
+            <ul>
+               <li>
+                Before the questions begin, create a variable named <b>score</b> and set it to 0.
+               </li>
+            </ul>
+            <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_52.png" alt="">
+            </div>
+
+            </p>
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 5: Add Quiz Questions Using st.radio()
+                </b>
+                <br>We will now add 3 multiple-choice questions using st.radio().
+
+<br><b>st.radio()</b> lets the user select one option from a list — like a multiple-choice question.
+
+<br><b><u>Syntax:</u></b>
+<br>selected_option = st.radio("Question text", ["Option1", "Option2", "Option3"])
+
+<br>Now create the 3 questions one by one:
+
+<br><b>Q1:</b> 
+
+
+            <ul>
+                <li>"How many hours of sleep should a teen get ideally?"</li>
+                <li>Options: "4-5", "6-7", "8-10"</li>
+                <li>Store the answer in <b>q1.</b> If the answer is "8-10", add 1 to <b>score</b>.</li>
+                <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_53.png" alt="">
+            </div>
+            </ul>
+            <br><p>
+                <b>Q2: </b>
+            </p>
+            <ul>
+                <li>"What’s the minimum number of glasses of water recommended daily?"</li>
+                <li>Options: "2", "5", "8"</li>
+                <li>Store the answer in <b>q2.</b> If the answer is "8", add 1 to <b>score</b>.</li>
+                <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_54.png" alt="">
+            </div>
+            </ul>
+            <br><p>
+               <b>Q3:</b> 
+            </p>
+            <ul>
+                <li>"What's a healthy daily screen time limit (excluding school work)?"</li>
+                <li>Options: "<2 hours", "4-6 hours", ">8 hours"</li>
+                <li>Store the answer in <b>q3.</b> If the answer is "<2 hours", add 1 to <b>score</b>.</li>
+                    <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_55.png" alt="">
+            </div>
+            </ul>
+            
+
+            </p>
+
+
+             <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 6: Add a Submit Button
+                </b>
+
+            <ul>
+                <li>Use <b>st.button()</b> with the label "Submit Quiz"</li>
+                <li>Wrap the feedback section inside an if block so it only shows after the button is clicked.</li>
+
+            </ul>
+            <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_56.png" alt="">
+            </div>
+
+            </p>
+
+             <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 7: Display the Score
+                </b>
+
+            <ul>
+                <li>
+                    Use st.subheader() to show the message:
+<br>"📝 Your Score: [score]/3"
+
+                </li>
+            </ul>
+            <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_57.png" alt="">
+            </div>
+
+            </p>
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 8: Show Feedback Message
+                </b>
+
+            <ul>
+                <li>
+                   If the score is 3, use st.success() to show:
+<br>"🏆 Excellent! You're a Health Hero!"
+
+                </li>
+                <li>
+If the score is less than 3, use st.error() to show:
+<br>"🧐 Needs work. Revisit the Health Checker for tips!"
+
+                </li>
+            </ul>
+            <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_58.png" alt="">
+            </div>
+
+            </p>
+
+
+
+            <br><br>
+        </section>
+    </main>
+
+    <button class="goback" onclick="window.location.href='index.html'">Go Back</button>
+    <br>
+
+    <!-- Modal HTML -->
+    <div id="imageModal" class="modal">
+        <span class="close" id="closeModal">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get elements safely
+            const showCodeBtn = document.getElementById('show-answer-btn2');
+            const codeImg = document.getElementById('answer-img2');
+
+            const showOutputBtn = document.getElementById('show-answer-btn1');
+            const outputImg = document.getElementById('answer-img1');
+            const eyeIcon = document.getElementById('eyeIcon');
+
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const closeModal = document.getElementById('closeModal');
+
+            // Initialize display state
+            if (codeImg) codeImg.style.display = 'none';
+            if (outputImg) outputImg.style.display = 'none';
+            if (eyeIcon) eyeIcon.style.display = 'none';
+
+            // Show/Hide Code
+            if (showCodeBtn && codeImg) {
+                showCodeBtn.addEventListener('click', function () {
+                    if (codeImg.style.display === 'none' || codeImg.style.display === '') {
+                        codeImg.style.display = 'block';
+                        this.textContent = 'Hide Code';
+                    } else {
+                        codeImg.style.display = 'none';
+                        this.textContent = 'Show Code';
+                    }
+                });
+            }
+
+            // Show/Hide Output
+            if (showOutputBtn && outputImg && eyeIcon) {
+                showOutputBtn.addEventListener('click', function () {
+                    if (outputImg.style.display === 'none' || outputImg.style.display === '') {
+                        outputImg.style.display = 'block';
+                        eyeIcon.style.display = 'inline';
+                        this.textContent = 'Hide Output';
+                    } else {
+                        outputImg.style.display = 'none';
+                        eyeIcon.style.display = 'none';
+                        this.textContent = 'Output';
+                    }
+                });
+            }
+
+            // Eye Icon -> Show Modal
+            if (eyeIcon && modal && modalImg) {
+                eyeIcon.addEventListener('click', function () {
+                    modal.style.display = 'block';
+                    modalImg.src = './images/Image_48.gif'; // Update path if dynamic
+                });
+            }
+
+            // Close Modal Button
+            if (closeModal && modal) {
+                closeModal.addEventListener('click', function () {
+                    modal.style.display = 'none';
+                });
+            }
+
+            // Click outside modal to close
+            if (modal) {
+                window.addEventListener('click', function (e) {
+                    if (e.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+
+
+
+</body>
+
+</html>
